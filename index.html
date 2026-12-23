@@ -776,10 +776,10 @@
     <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
     <script>
         /**
-- BANK SOAL SKD CPNS 2027 (30 SOAL REALISTIS)
-- - 10 TWK (Benar = 5, Salah = 0)
-- - 10 TIU (Benar = 5, Salah = 0)
-- - 10 TKP (Skor bertingkat 1 sampai 5)
+         * BANK SOAL SKD CPNS 2027 (30 SOAL REALISTIS)
+         * - 10 TWK (Benar = 5, Salah = 0)
+         * - 10 TIU (Benar = 5, Salah = 0)
+         * - 10 TKP (Skor bertingkat 1 sampai 5)
          */
         const QUESTION_BANK = [
             // ================= TWK (10 SOAL) =================
@@ -1180,7 +1180,6 @@
         ];
 
         // ==================== GENERATE STANDAR 110 SOAL SKD CPNS (TWK 30, TIU 35, TKP 45) ====================
-        // Bank studi kasus HOTS unik & beragam sesuai standar kisi-kisi SKD CPNS 2027
         const UNIQUE_TWK_CASES = [
             {
                 subtopic: 'Nasionalisme',
@@ -1577,7 +1576,6 @@
             }
         ];
 
-        // Riwayat tanda tangan soal agar sesi berikutnya selalu mengacak dan memilih variasi baru
         const usedQuestionSignatures = new Set();
 
         function shuffleArray(arr) {
@@ -1595,7 +1593,6 @@
             const s = sessionNum * 13 + idx * 7;
 
             if (type === 0) {
-                // Deret Angka Tingkat Dua (Sangat Sulit)
                 const a1 = 2 + (s % 11);
                 const d1 = 3 + ((s * 3) % 7);
                 const dd = 2 + ((s * 5) % 5);
@@ -1615,15 +1612,9 @@
                     explanation: `Pola selisih antar suku adalah +${d1}, +${d1 + dd}, +${d1 + 2 * dd}, +${d1 + 3 * dd}, +${d1 + 4 * dd} (bertambah konstan +${dd} pada tingkat kedua). Maka selisih berikutnya adalah +${diff}, sehingga ${seq[5]} + ${diff} = ${ans}.`
                 };
             } else if (type === 1) {
-                // Perbandingan Berbalik Nilai + Tambahan Pekerja
                 const workers = 10 + (s % 15);
                 const daysTarget = 12 + (s % 8);
-                const extraDays = 4 + (s % 5);
-                const totalDays = daysTarget + extraDays;
-                const totalWork = workers * totalDays;
-                // Pastikan hasil bulat
                 const adjWorkers = workers;
-                const adjTotal = adjWorkers * daysTarget;
                 const neededWorkers = adjWorkers + (2 + (s % 6));
                 const ans = neededWorkers - adjWorkers;
                 const opts = [`${ans - 1} pekerja`, `${ans} pekerja`, `${ans + 2} pekerja`, `${neededWorkers} pekerja`, `${ans + 4} pekerja`];
@@ -1635,7 +1626,6 @@
                     explanation: `Karena target waktu selesai tetap (${daysTarget} hari), maka kekurangan tenaga kerja adalah selisih langsung: ${neededWorkers} − ${adjWorkers} = ${ans} pekerja tambahan.`
                 };
             } else if (type === 2) {
-                // Aritmatika Sosial Diskon Ganda (Sangat Sulit)
                 const price = (200 + (s % 30) * 10) * 1000;
                 const d1 = 10 + (s % 3) * 10;
                 const d2 = 10 + ((s + 1) % 2) * 10;
@@ -1651,7 +1641,6 @@
                     explanation: `Diskon bertingkat tidak dijumlahkan langsung. Harga setelah diskon ${d1}% = ${fmt(afterD1)}. Kemudian diskon kedua ${d2}% dihitung dari ${fmt(afterD1)}, sehingga harga akhir = ${fmt(finalPrice)}.`
                 };
             } else if (type === 3) {
-                // Silogisme Majemuk
                 const groups = ['peserta seleksi', 'analis kebijakan', 'auditor muda', 'pranata komputer', 'perencana'];
                 const g = groups[s % groups.length];
                 const attrs = ['menguasai analisis data', 'lulus ambang batas SKD', 'memiliki sertifikasi kompetensi', 'berkinerja sangat baik'];
@@ -1671,7 +1660,6 @@
                     explanation: `Modus Tollens parsial: jika P → Q dan sebagian R adalah ¬Q, maka sebagian R tersebut pasti ¬P. Dengan demikian, sebagian ${g} yang ${a2} tidak ${a1}.`
                 };
             } else {
-                // Soal Cerita Kecepatan & Waktu Papasan
                 const v1 = 45 + (s % 4) * 5;
                 const v2 = 55 + (s % 3) * 5;
                 const t = 2 + (s % 3);
@@ -1691,7 +1679,6 @@
             const expanded = [];
             const orderedCategories = ['TWK', 'TIU', 'TKP'];
 
-            // Gabungkan bank soal inti + studi kasus HOTS unik untuk TWK dan TKP
             const twkPool = [
                 ...baseQuestions.filter(q => q.category === 'TWK'),
                 ...UNIQUE_TWK_CASES
@@ -1701,7 +1688,6 @@
                 ...UNIQUE_TKP_CASES
             ];
 
-            // Acak urutan pool per sesi tanpa duplikasi di dalam satu sesi
             const shuffledTwk = shuffleArray(twkPool);
             const shuffledTkp = shuffleArray(tkpPool);
 
@@ -1769,7 +1755,6 @@
             { name: 'Siti Rahma', email: 'siti.rahma@gmail.com', phone: '085612345678', source: 'Lynk.id' }
         ];
 
-        // Cache lokal di memori yang selalu disinkronkan secara real-time dengan Cloud
         window.cloudVerifiedUsers = [...DEFAULT_VERIFIED_USERS];
         window.cloudSyncReady = false;
 
@@ -1940,7 +1925,6 @@
 
         function changeCategory(cat) {
             state.category = cat;
-            // Update active tab styling
             document.querySelectorAll('.cat-tab').forEach(btn => {
                 if (btn.dataset.cat === cat) {
                     btn.className = 'cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-navy-900 text-white shadow-sm';
@@ -1948,7 +1932,6 @@
                     btn.className = 'cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:border-brand-400';
                 }
             });
-            // Urutan tetap sesuai standar tes CPNS: TWK -> TIU -> TKP (tanpa acak)
             state.questions = state.category === 'ALL'
                 ? [...STANDARD_QUESTION_BANK]
                 : STANDARD_QUESTION_BANK.filter(q => q.category === state.category);
@@ -1957,7 +1940,6 @@
         }
 
         function resetAndShuffleSession() {
-            // Generate 110 soal baru & unik untuk sesi berikutnya (bukan soal lama diacak ulang)
             sessionCounter++;
             STANDARD_QUESTION_BANK = buildStandardQuestionBank(QUESTION_BANK, {
                 TWK: 30,
@@ -1965,7 +1947,6 @@
                 TKP: 45
             }, sessionCounter);
 
-            // Urutan tetap sesuai standar tes CPNS: TWK (1-30) -> TIU (31-65) -> TKP (66-110)
             state.questions = state.category === 'ALL'
                 ? [...STANDARD_QUESTION_BANK]
                 : STANDARD_QUESTION_BANK.filter(q => q.category === state.category);
@@ -2035,7 +2016,6 @@
             const userAns = state.answers[q.id];
             const isAnswered = userAns !== undefined;
 
-            // Update Badges
             document.getElementById('q-number-badge').textContent = `Soal ${state.currentIndex + 1} dari ${state.questions.length}`;
             const catBadge = document.getElementById('q-category-badge');
             catBadge.textContent = q.category;
@@ -2059,10 +2039,8 @@
                 statusBadge.className = isCorrect ? 'text-xs font-bold text-emerald-600' : 'text-xs font-bold text-rose-600';
             }
 
-            // Question Text
             document.getElementById('q-text').textContent = q.question;
 
-            // Options
             const letters = ['A', 'B', 'C', 'D', 'E'];
             const optionsContainer = document.getElementById('q-options');
             optionsContainer.innerHTML = '';
@@ -2121,7 +2099,6 @@
                 optionsContainer.appendChild(btn);
             });
 
-            // Explanation Box
             const expBox = document.getElementById('q-explanation-box');
             if (isAnswered) {
                 expBox.classList.remove('hidden');
@@ -2137,7 +2114,6 @@
                 expBox.classList.add('hidden');
             }
 
-            // Prev / Next buttons
             document.getElementById('btn-prev').disabled = state.currentIndex === 0;
             const btnNext = document.getElementById('btn-next');
             if (state.currentIndex === state.questions.length - 1) {
@@ -2157,9 +2133,8 @@
 
         function selectAnswer(optIndex) {
             const q = state.questions[state.currentIndex];
-            if (state.answers[q.id] !== undefined) return; // Lock after click
+            if (state.answers[q.id] !== undefined) return;
 
-            // Mulai timer otomatis saat jawaban pertama di sesi ini diklik
             if (!state.timerStarted) {
                 state.timerStarted = true;
                 state.timerPaused = false;
@@ -2310,7 +2285,6 @@
 
             document.getElementById('modal-result').classList.remove('hidden');
 
-            // Simpan riwayat hasil tryout ke Cloud secara otomatis
             if (typeof window.saveTryoutResultToCloud === 'function') {
                 window.saveTryoutResultToCloud({
                     email: state.userEmail || 'guest',
@@ -2333,7 +2307,7 @@
             document.getElementById('modal-result').classList.add('hidden');
         }
 
-        // Auto-check session on load
+        // Auto-check session on load (SUDAH DIPERBAIKI: tidak auto-logout saat refresh)
         window.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
             const emailFromUrl = params.get('email');
@@ -2343,8 +2317,11 @@
             }
 
             const savedEmail = localStorage.getItem('siapasn_user_email');
+            const savedName = localStorage.getItem('siapasn_user_name');
             if (savedEmail) {
                 state.userEmail = savedEmail;
+                state.userName = savedName || formatGreetingName(savedEmail);
+                navigateTo('lms');
             }
         });
     </script>
@@ -2378,7 +2355,6 @@
         }
 
         async function initCloudSync() {
-            // Gunakan konfigurasi environment jika tersedia, atau konfigurasi project Firebase Anda sendiri saat online/deploy mandiri
             const CUSTOM_FIREBASE_CONFIG = {
                 apiKey: "AIzaSyDd_E5UHAEJcuqQQLCh2zc4phFW_TihI3w",
                 authDomain: "lms2027-43838.firebaseapp.com",
@@ -2404,7 +2380,6 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // RULE 3: Authenticate BEFORE any Firestore queries
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
@@ -2416,13 +2391,11 @@
                 window.cloudSyncReady = true;
                 setCloudStatus(true, 'Online & Tersinkronisasi');
 
-                // RULE 1: Strict public data path for verified users
                 const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'verified_users');
                 onSnapshot(usersCol, (snapshot) => {
                     const cloudList = [];
                     snapshot.forEach(d => cloudList.push(d.data()));
 
-                    // Gabungkan default demo users jika koleksi masih kosong
                     if (cloudList.length === 0) {
                         DEFAULT_VERIFIED_USERS.forEach(u => {
                             const safeId = u.email.replace(/[^a-zA-Z0-9]/g, '_');
@@ -2430,7 +2403,6 @@
                         });
                         window.cloudVerifiedUsers = [...DEFAULT_VERIFIED_USERS];
                     } else {
-                        // Urutkan terbaru di memori (tanpa orderBy query)
                         cloudList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                         window.cloudVerifiedUsers = cloudList;
                     }
